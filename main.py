@@ -11,18 +11,11 @@ def check_writing(old_text):
 
     new_text = get_text()
 
-    global counter
-
-    with open("log.txt", "a") as file:
-        log = f"{datetime.today()} - {counter}\nOld text: {old_text}\nNew text: {new_text}"
-        file.write(log)
-    
-
     if old_text == new_text:
         messagebox.showerror("Alert", "You have stopped writing. You lose all your text!")
         text.delete("1.0", tk.END )
 
-    
+    global counter
     window.after_cancel(counter)
     start_counter(None)
     
