@@ -8,12 +8,12 @@ counter = None
 def get_text(): return text.get('1.0', tk.END)
 
 def check_writing(old_text):
+    global counter
 
     new_text = get_text()
 
-    global counter
-
     with open("log.txt", "a") as file:
+        # Debugging only
         log = f"{datetime.today()} - {counter}\nOld text: {old_text}\nNew text: {new_text}\n"
         file.write(log)
     
@@ -21,17 +21,15 @@ def check_writing(old_text):
     if old_text == new_text:
         messagebox.showerror("Alert", "You have stopped writing. You lose all your text!")
         text.delete("1.0", tk.END )
-
-    
-    window.after_cancel(counter)
-    start_counter(None)
     
 
 def start_counter(event):
-    global unbind, counter
-    if unbind:
-        window.unbind('<Key>')
-        unbind = False
+    global counter, unbind_enter
+
+    if unbind_enter:
+        window.unbind('<Enter>')
+
+    if counter: window.after_cancel(counter)
 
     old_text = text.get('1.0', tk.END)
 
@@ -56,7 +54,8 @@ text.pack()
 
 
 
-unbind = True
-window.bind("<Key>", start_counter)
+unbind_enter = True
+window.bind("<Enter>", start_counter)
+text.bind("<Key>", start_counter)
 
 window.mainloop()
