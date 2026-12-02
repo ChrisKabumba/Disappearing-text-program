@@ -14,7 +14,7 @@ def check_writing(old_text):
     global counter
 
     with open("log.txt", "a") as file:
-        log = f"{datetime.today()} - {counter}\nOld text: {old_text}\nNew text: {new_text}"
+        log = f"{datetime.today()} - {counter}\nOld text: {old_text}\nNew text: {new_text}\n"
         file.write(log)
     
 
