@@ -28,14 +28,13 @@ def check_writing(old_text):
     
 
 def start_counter(event):
-    global unbind
+    global unbind, counter
     if unbind:
         window.unbind('<Key>')
         unbind = False
 
     old_text = text.get('1.0', tk.END)
 
-    global counter
     counter = window.after(5000, check_writing, old_text)
         
 
